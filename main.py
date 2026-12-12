@@ -1,14 +1,30 @@
-from app.graph import graph
+
 from langgraph.types import Command
+from langchain_core.messages import HumanMessage
+
+from app.graph import graph
 
 
-def create_initial_state(role, location):
+def create_initial_state(role: str, location: str) -> dict:
     return {
         "role": role,
         "location": location,
+        "messages": [
+            HumanMessage(
+                content=(
+                    f"Find relevant {role} jobs in {location}. "
+                    "Use the available job search tool to retrieve "
+                    "real job postings. Summarize the results using "
+                    "retrieved evidence only. Do not invent details."
+                )
+            )
+        ],
         "clarification_needed": False,
         "clarification_questions": [],
+        "clarification_fields": [],
+        "clarification_history": [],
         "search_attempts": 0,
+        "tool_call_count": 0,
         "job_listings": [],
         "total_jobs_found": 0,
         "skills_demand": [],
@@ -20,79 +36,79 @@ def create_initial_state(role, location):
     }
 
 
-# Test 1: Clear input
-print("\n--- TEST 1: Clear Input ---")
+def run_agent(role: str, location: str, thread_id: str) -> dict:
+    state = create_initial_state(role, location)
 
-state1 = create_initial_state("Data Analyst", "Bangalore")
+    config = {
+        "configurable": {
+            "thread_id": thread_id
+        }
+    }
 
-config1 = {
-    "configurable": {"thread_id": "test-1"}
-}
+    print("\n--- TALENT MARKET SCOUT ---")
+    print("Role:", role)
+    print("Location:", location)
 
-result1 = graph.invoke(state1, config=config1)
+    result = graph.invoke(state, config=config)
 
-print("Final state:", result1)
+    # Handle one or more human-in-the-loop interruptions.
+    while result.get("__interrupt__"):
+        for interruption in result["__interrupt__"]:
+            print("\nCLARIFICATION REQUIRED:")
+            print(interruption.value)
+
+            answer = input("\nYour answer: ").strip()
+
+            result = graph.invoke(
+                Command(resume=answer),
+                config=config
+            )
+
+            if result.get("__interrupt__"):
+                break
+
+    print("\n--- SEARCH SUMMARY ---")
+    print("Final role:", result.get("role"))
+    print("Final location:", result.get("location"))
+    print("Jobs retrieved:", len(result.get("job_listings", [])))
+    print("Total matching jobs:", result.get("total_jobs_found", 0))
+    print("Relevant jobs:", len(result.get("relevant_jobs", [])))
+    print("Uncertain jobs:", len(result.get("uncertain_jobs", [])))
+
+    print("\n--- ERRORS ---")
+    for error in result.get("errors", []):
+        print("-", error)
+
+    report = result.get("final_report_markdown", "")
+
+    if report:
+        print("\n--- FINAL MARKET REPORT ---")
+        print(report)
+    else:
+        print("\nNo final report was generated.")
+
+    return result
 
 
-# Test 2: Ambiguous input with human clarification
-print("\n--- TEST 2: Human-in-the-Loop ---")
+if __name__ == "__main__":
+    print("1. Clear input sample")
+    print("2. Ambiguous input sample")
 
-state2 = create_initial_state("Engineer", "Texas")
+    choice = input("\nChoose sample (1 or 2): ").strip()
 
-config2 = {
-    "configurable": {"thread_id": "test-2"}
-}
+    if choice == "1":
+        run_agent(
+            role="Data Analyst",
+            location="Bangalore",
+            thread_id="sample-data-analyst-bangalore"
+        )
 
-# First execution: graph pauses at interrupt
-result2 = graph.invoke(state2, config=config2)
+    elif choice == "2":
+        run_agent(
+            role="Engineer",
+            location="Texas",
+            thread_id="sample-engineer-texas"
+        )
 
-# Display the question
-if result2.get("__interrupt__"):
-    question = result2["__interrupt__"][0].value
-
-    print("\nAgent asks:", question)
-
-    # Collect human response
-    answer = input("Your answer: ")
-
-    # Resume the paused graph
-    resumed_result = graph.invoke(
-        Command(resume=answer),
-        config=config2
-    )
-
-    print("\nResumed final state:", resumed_result)
-    
-# Test 3: Both role and location missing
-print("\n--- TEST 3: Missing Inputs ---")
-
-state3 = create_initial_state("", "")
-
-config3 = {
-    "configurable": {"thread_id": "test-3"}
-}
-
-result3 = graph.invoke(state3, config=config3)
-
-if result3.get("__interrupt__"):
-    question1 = result3["__interrupt__"][0].value
-    print("\nAgent asks:", question1)
-
-    answer1 = input("Your answer: ")
-
-    result3 = graph.invoke(
-        Command(resume=answer1),
-        config=config3
-    )
-
-    question2 = result3["__interrupt__"][0].value
-    print("\nAgent asks:", question2)
-
-    answer2 = input("Your answer: ")
-
-    result3 = graph.invoke(
-        Command(resume=answer2),
-        config=config3
-    )
-
-print("\nFinal state:", result3)   
+    else:
+        print("Invalid choice. Please run the program again.")

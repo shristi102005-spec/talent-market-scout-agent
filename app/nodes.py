@@ -1,3 +1,4 @@
+from app.job_search import search_jobs, extract_job_listings
 from app.state import AgentState
 
 
@@ -52,3 +53,28 @@ def validate_input(state: AgentState) -> dict:
            f"Which specialization of {role} are you interested in?"
         )
     return updates
+
+
+def search_jobs_node(state: AgentState) -> dict:
+
+    try:
+        api_response = search_jobs(
+            role=state["role"],
+            location=state["location"],
+            results_per_page=10
+        )
+
+        job_listings = extract_job_listings(api_response)
+
+        return {
+            "job_listings": job_listings,
+            "total_jobs_found": api_response.get("count", 0),
+            "search_attempts": state["search_attempts"] + 1,
+            "errors": []
+        }
+
+    except Exception as error:
+        return {
+            "search_attempts": state["search_attempts"] + 1,
+            "errors": [f"Job search failed: {str(error)}"]
+        }
