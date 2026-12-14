@@ -104,6 +104,10 @@ talent-market-scout-agent/
 |-- samples/
 |   |-- clear_data_analyst_bangalore.txt
 |   |-- ambiguous_engineer_texas.txt
+|   |-- sample-data-analyst-bangalore.json
+|   |-- sample-data-analyst-bangalore.md
+|   |-- sample-engineer-texas.json
+|   |-- sample-engineer-texas.md
 |
 |-- main.py
 |-- requirements.txt
@@ -205,7 +209,7 @@ Two end-to-end sample executions were completed using real Adzuna job-search res
 | Initial role | Data Analyst | Engineer |
 | Final role | Data Analyst | Software Engineer |
 | Clarification required | No | Yes |
-| Total matching jobs | 639 | 9,343 |
+| Total matching jobs | 639 | 9,270 |
 | Retrieved postings | 10 | 10 |
 | Relevant postings | 10 | 10 |
 | Uncertain postings | 0 | 0 |
