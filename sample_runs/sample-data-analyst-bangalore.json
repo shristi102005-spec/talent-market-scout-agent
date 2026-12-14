@@ -1,0 +1,171 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "executive_summary": "The search retrieved 10 postings for Data Analyst in Bangalore, of which 10 were classified as relevant. SQL was the most frequently identified skill in the relevant sample.",
+  "total_matching_jobs": 639,
+  "postings_retrieved": 10,
+  "relevant_postings": 10,
+  "uncertain_postings": 0,
+  "excluded_postings": 0,
+  "skills_demand": [
+    {
+      "skill": "SQL",
+      "posting_count": 2,
+      "percentage": 20.0
+    },
+    {
+      "skill": "Power BI",
+      "posting_count": 1,
+      "percentage": 10.0
+    }
+  ],
+  "market_insights": [
+    {
+      "insight": "SQL appears in 2 of 10 relevant postings (20.0%).",
+      "confidence": "Low",
+      "supporting_postings": 2
+    },
+    {
+      "insight": "Power BI appears in 1 of 10 relevant postings (10.0%).",
+      "confidence": "Low",
+      "supporting_postings": 1
+    },
+    {
+      "insight": "Rentomojo has the highest posting count in the analyzed sample, with 1 postings.",
+      "confidence": "Low",
+      "supporting_postings": 1
+    },
+    {
+      "insight": "4 of 10 relevant postings fall within the source-date 30-day window.",
+      "confidence": "Low",
+      "supporting_postings": 4
+    },
+    {
+      "insight": "Pay information is disclosed in 4 of 10 relevant postings.",
+      "confidence": "Low",
+      "supporting_postings": 4
+    }
+  ],
+  "top_employers": [
+    {
+      "company": "Rentomojo",
+      "posting_count": 1
+    },
+    {
+      "company": "GreedyGame",
+      "posting_count": 1
+    },
+    {
+      "company": "Smiths Detection",
+      "posting_count": 1
+    },
+    {
+      "company": "Eurofins GSC IT DC",
+      "posting_count": 1
+    },
+    {
+      "company": "Amicus Therapeutics",
+      "posting_count": 1
+    },
+    {
+      "company": "Amicus India",
+      "posting_count": 1
+    },
+    {
+      "company": "Namaste Credit",
+      "posting_count": 1
+    },
+    {
+      "company": "India’s first online school",
+      "posting_count": 1
+    },
+    {
+      "company": "Multi Recruit",
+      "posting_count": 1
+    },
+    {
+      "company": "ascendion",
+      "posting_count": 1
+    }
+  ],
+  "compensation": {
+    "currency": "INR",
+    "salary_period": "Not specified by source",
+    "minimum_salary": 500000.0,
+    "median_salary": 1100000.0,
+    "maximum_salary": 1600000.0,
+    "first_quartile": 862500.0,
+    "third_quartile": 1325000.0,
+    "postings_disclosing_pay": 4,
+    "total_postings_analyzed": 10,
+    "pay_disclosure_percentage": 40.0,
+    "limitations": [
+      "Salary period is not specified by the source; values are source-reported."
+    ]
+  },
+  "recency_analysis": {
+    "total_postings_analyzed": 10,
+    "date_available_count": 10,
+    "unknown_date_count": 0,
+    "future_date_count": 0,
+    "windows": {
+      "last_7_days": {
+        "days": 7,
+        "posting_count": 0,
+        "percentage": 0.0
+      },
+      "last_30_days": {
+        "days": 30,
+        "posting_count": 4,
+        "percentage": 40.0
+      },
+      "last_90_days": {
+        "days": 90,
+        "posting_count": 6,
+        "percentage": 60.0
+      }
+    },
+    "methodology": "Recency is calculated from source-provided posting dates. Windows are cumulative. Missing, invalid and future dates are not counted as recent."
+  },
+  "batch_analysis": {
+    "batch_size": 200,
+    "batch_count": 1,
+    "batching_used": false,
+    "postings_processed": 10
+  },
+  "recommendations": [
+    {
+      "job_title": "Data Analyst",
+      "salary_band": "INR 500,000.00–1,600,000.00 (period not specified by source)",
+      "top_skills": [
+        "SQL",
+        "Power BI"
+      ]
+    }
+  ],
+  "hiring_outlook": "Competitive",
+  "hiring_outlook_reason": "The total volume of 639 matching jobs indicates a broad market, but the retrieved sample size is limited to 10 postings with only 4 disclosing pay, making the market competitive and requiring careful analysis.",
+  "run_notes": {
+    "clarification_questions": [],
+    "clarification_answers": [],
+    "postings_analyzed": 10,
+    "excluded_postings": 0,
+    "search_history": [
+      {
+        "query": "Data Analyst",
+        "success": true,
+        "retrieved_jobs": 10,
+        "total_matching_jobs": 639,
+        "relevant_jobs_after_deduplication": 10
+      }
+    ],
+    "assumptions": [
+      "Retrieved sample is not fully representative of the entire 639 matching jobs market.",
+      "Market statistics describe the retrieved sample, not the entire labour market."
+    ],
+    "limitations": [
+      "Only 10 postings were retrieved and analyzed out of 639 matching jobs.",
+      "Salary period was not specified by the source."
+    ]
+  }
+}

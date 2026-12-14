@@ -1,4 +1,3 @@
-
 from langgraph.types import Command
 from langchain_core.messages import HumanMessage
 
@@ -86,6 +85,32 @@ def run_agent(role: str, location: str, thread_id: str) -> dict:
         print(report)
     else:
         print("\nNo final report was generated.")
+
+    
+    # Save the actual run outputs for assessment submission.
+    import json
+    from pathlib import Path
+
+    output_dir = Path("sample_runs")
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    (output_dir / f"{thread_id}.json").write_text(
+        json.dumps(
+            result.get("final_report_json", {}),
+            indent=2,
+            ensure_ascii=False,
+            default=str
+        ),
+        encoding="utf-8"
+    )
+
+    (output_dir / f"{thread_id}.md").write_text(
+        report or "# No final report was generated.\n",
+        encoding="utf-8"
+    )
+
+    print(f"\nSaved JSON: sample_runs/{thread_id}.json")
+    print(f"Saved Markdown: sample_runs/{thread_id}.md")
 
     return result
 

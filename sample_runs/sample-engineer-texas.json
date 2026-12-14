@@ -1,0 +1,196 @@
+{
+  "role": "Software Engineer",
+  "location": "Texas",
+  "executive_summary": "The search retrieved 10 postings for Software Engineer in Texas, of which 10 were classified as relevant. TypeScript was the most frequently identified skill in the relevant sample.",
+  "total_matching_jobs": 9270,
+  "postings_retrieved": 10,
+  "relevant_postings": 10,
+  "uncertain_postings": 0,
+  "excluded_postings": 0,
+  "skills_demand": [
+    {
+      "skill": "TypeScript",
+      "posting_count": 1,
+      "percentage": 10.0
+    },
+    {
+      "skill": "Linux",
+      "posting_count": 1,
+      "percentage": 10.0
+    },
+    {
+      "skill": "JavaScript",
+      "posting_count": 1,
+      "percentage": 10.0
+    },
+    {
+      "skill": "React",
+      "posting_count": 1,
+      "percentage": 10.0
+    },
+    {
+      "skill": "Git",
+      "posting_count": 1,
+      "percentage": 10.0
+    }
+  ],
+  "market_insights": [
+    {
+      "insight": "TypeScript appears in 1 of 10 relevant postings (10.0%).",
+      "confidence": "Low",
+      "supporting_postings": 1
+    },
+    {
+      "insight": "Linux appears in 1 of 10 relevant postings (10.0%).",
+      "confidence": "Low",
+      "supporting_postings": 1
+    },
+    {
+      "insight": "JavaScript appears in 1 of 10 relevant postings (10.0%).",
+      "confidence": "Low",
+      "supporting_postings": 1
+    },
+    {
+      "insight": "IBM has the highest posting count in the analyzed sample, with 3 postings.",
+      "confidence": "Low",
+      "supporting_postings": 3
+    },
+    {
+      "insight": "8 of 10 relevant postings fall within the source-date 30-day window.",
+      "confidence": "Medium",
+      "supporting_postings": 8
+    },
+    {
+      "insight": "Pay information is disclosed in 10 of 10 relevant postings.",
+      "confidence": "Medium",
+      "supporting_postings": 10
+    }
+  ],
+  "top_employers": [
+    {
+      "company": "IBM",
+      "posting_count": 3
+    },
+    {
+      "company": "SpaceX",
+      "posting_count": 2
+    },
+    {
+      "company": "Judge Group, Inc.",
+      "posting_count": 2
+    },
+    {
+      "company": "Powell Industries",
+      "posting_count": 1
+    },
+    {
+      "company": "Jobot",
+      "posting_count": 1
+    },
+    {
+      "company": "Actalent",
+      "posting_count": 1
+    }
+  ],
+  "compensation": {
+    "currency": "USD",
+    "salary_period": "Not specified by source",
+    "minimum_salary": 99906.93,
+    "median_salary": 142500.0,
+    "maximum_salary": 299000.0,
+    "first_quartile": 119219.71,
+    "third_quartile": 219500.0,
+    "postings_disclosing_pay": 10,
+    "total_postings_analyzed": 10,
+    "pay_disclosure_percentage": 100.0,
+    "limitations": [
+      "Salary period is not specified by the source; values are source-reported."
+    ]
+  },
+  "recency_analysis": {
+    "total_postings_analyzed": 10,
+    "date_available_count": 10,
+    "unknown_date_count": 0,
+    "future_date_count": 0,
+    "windows": {
+      "last_7_days": {
+        "days": 7,
+        "posting_count": 4,
+        "percentage": 40.0
+      },
+      "last_30_days": {
+        "days": 30,
+        "posting_count": 8,
+        "percentage": 80.0
+      },
+      "last_90_days": {
+        "days": 90,
+        "posting_count": 8,
+        "percentage": 80.0
+      }
+    },
+    "methodology": "Recency is calculated from source-provided posting dates. Windows are cumulative. Missing, invalid and future dates are not counted as recent."
+  },
+  "batch_analysis": {
+    "batch_size": 200,
+    "batch_count": 1,
+    "batching_used": false,
+    "postings_processed": 10
+  },
+  "recommendations": [
+    {
+      "job_title": "Software Engineer",
+      "salary_band": "USD 99,906.93–254,390.25 (period not specified by source)",
+      "top_skills": [
+        "TypeScript",
+        "Linux",
+        "JavaScript",
+        "React",
+        "Git"
+      ]
+    },
+    {
+      "job_title": "Confluent - Staff Software Engineer - Infrastructure",
+      "salary_band": "USD 161,000.00–299,000.00 (period not specified by source)",
+      "top_skills": []
+    },
+    {
+      "job_title": "Confluent Senior Software Engineer II, Secure Compute",
+      "salary_band": "USD 131,000.00–245,000.00 (period not specified by source)",
+      "top_skills": []
+    },
+    {
+      "job_title": "Software Engineering Supervisor",
+      "salary_band": "USD 130,000.00–170,000.00 (period not specified by source)",
+      "top_skills": []
+    }
+  ],
+  "hiring_outlook": "Competitive",
+  "hiring_outlook_reason": "Based on a small sample of 10 retrieved postings relative to 9,270 total matching jobs, a competitive outlook is applied conservatively due to limited sample representation.",
+  "run_notes": {
+    "clarification_questions": [
+      "Which specialization of Engineer are you interested in?"
+    ],
+    "clarification_answers": [
+      "Software Engineer"
+    ],
+    "postings_analyzed": 10,
+    "excluded_postings": 0,
+    "search_history": [
+      {
+        "query": "Software Engineer",
+        "success": true,
+        "retrieved_jobs": 10,
+        "total_matching_jobs": 9270,
+        "relevant_jobs_after_deduplication": 10
+      }
+    ],
+    "assumptions": [
+      "Retrieved sample reflects a subset of all available jobs.",
+      "Market statistics describe the retrieved sample, not the entire labour market."
+    ],
+    "limitations": [
+      "Sample size of 10 is too small to be statistically representative of the entire Texas market."
+    ]
+  }
+}
