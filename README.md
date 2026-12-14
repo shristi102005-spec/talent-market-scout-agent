@@ -16,6 +16,7 @@ The agent accepts a job role and location, identifies ambiguous inputs, searches
 - **Structured reporting:** Uses Pydantic schemas for a validated market report.
 - **Batch processing:** Supports skill analysis in batches of up to 200 postings.
 - **Bounded execution:** Limits tool calls, search attempts, pagination, and API retries.
+- **Evidence-based reporting:** Includes confidence levels, supporting posting counts, assumptions, and limitations.
 
 ## Technology Stack
 
@@ -100,6 +101,10 @@ talent-market-scout-agent/
 |   |-- test_report_generator.py
 |   |-- test_search_planner.py
 |
+|-- sample_runs/
+|   |-- clear_data_analyst_bangalore.txt
+|   |-- ambiguous_engineer_texas.txt
+|
 |-- main.py
 |-- requirements.txt
 |-- .env.example
@@ -183,7 +188,45 @@ Location: Texas
 
 The agent detects that "Engineer" is too broad and asks the user to specify a specialization before continuing.
 
-The report is generated using retrieved job evidence and includes assumptions and limitations where applicable.
+For the demonstrated run, the clarification response was:
+
+```text
+Software Engineer
+```
+
+The graph resumes execution with the clarified role.
+
+## Sample Run Results
+
+Two end-to-end sample executions were completed using real Adzuna job-search results.
+
+| Metric | Data Analyst / Bangalore | Software Engineer / Texas |
+|---|---:|---:|
+| Initial role | Data Analyst | Engineer |
+| Final role | Data Analyst | Software Engineer |
+| Clarification required | No | Yes |
+| Total matching jobs | 639 | 9,343 |
+| Retrieved postings | 10 | 10 |
+| Relevant postings | 10 | 10 |
+| Uncertain postings | 0 | 0 |
+| Excluded postings | 0 | 0 |
+| Pay disclosure | 40% | 100% |
+| Hiring outlook | Competitive | Competitive |
+
+These are observed results from the sample executions, not permanent market statistics.
+
+Full terminal transcripts:
+
+- `sample_runs/clear_data_analyst_bangalore.txt`
+- `sample_runs/ambiguous_engineer_texas.txt`
+
+### Interpreting the Results
+
+The total matching-job count represents the source-reported search count, not the number of postings analyzed.
+
+Both demonstrations analyzed 10 retrieved postings. Therefore, the reported skills, employers, compensation, and recency statistics describe the retrieved sample only.
+
+The ambiguous-input run demonstrates the clarification and resume workflow. Broad search results can still contain imperfectly relevant job titles, so recommendations should be interpreted alongside the relevance and sample-size limitations.
 
 ## Market Report
 
@@ -233,8 +276,11 @@ The test suite covers:
 - Compensation analysis
 - Posting date and recency analysis
 - Structured report generation
+- Fallback report generation
 
-Latest verified result: **30 tests passed**.
+Latest verified result: **32 tests passed, 1 warning**.
+
+The warning concerns Gemini's fixed sampling defaults and is non-fatal.
 
 ## Design Considerations
 
@@ -245,15 +291,18 @@ Latest verified result: **30 tests passed**.
 - Skill demand counts each normalized skill at most once per posting.
 - Missing, invalid, and mixed-currency salary data are handled cautiously.
 - The report is grounded in retrieved evidence rather than invented market statistics.
+- Small samples are explicitly identified and are not extrapolated to the entire market.
 
 ## Limitations
 
 - Job coverage depends on the Adzuna API's available listings and geographic coverage.
 - API rate limits, outages, and network failures can affect retrieval.
 - Search results are a snapshot and may change over time.
+- Search relevance is not perfect; broad role variants can introduce less relevant listings.
 - Salary statistics are limited by the completeness and consistency of source data.
+- Salary periods may be unavailable in source listings.
+- Small retrieved samples may not represent the full hiring market.
 - The current checkpoint saver stores state in memory and does not provide durable persistence across process restarts.
-- Market recommendations should be interpreted in the context of the retrieved sample, not as a complete census of the hiring market.
 
 ## Future Improvements
 
