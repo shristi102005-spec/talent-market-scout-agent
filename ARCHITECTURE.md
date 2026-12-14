@@ -31,7 +31,7 @@ Talent Market Scout is a human-in-the-loop market research agent built using Lan
 6. **Retrieval:** The LangChain tool calls the Adzuna API. The retrieval layer supports pagination, retries, and response normalization.
 7. **Deduplication and relevance:** Duplicate postings are removed, then postings are classified as relevant, uncertain, or excluded.
 8. **Analysis:** Relevant postings are analyzed for normalized skill demand, employer activity, compensation, and posting recency. Skill analysis supports batches of up to 200 postings.
-9. **Reporting:** Pydantic structured output is generated and reconciled with deterministic evidence computed in Python. A Markdown market brief is produced.
+9. **Reporting:** Pydantic structured output is generated and reconciled with deterministic evidence computed in Python. A Markdown market brief is produced. If structured LLM generation fails, a deterministic fallback report is used to preserve graceful degradation.
 
 ## 4. State and Control Flow
 
@@ -58,6 +58,7 @@ The agent can route to a tool-limit node when its configured tool-call limit is 
 - Posting recency is calculated from available source dates.
 - Structured reports are grounded in retrieved evidence; unsupported values should not be invented.
 - Search history, clarification responses, assumptions, and limitations are retained in run notes.
+- Deterministic Python calculations are used to reconcile factual statistics in the model-generated report.
 
 ## 6. Current Limitations
 
@@ -67,4 +68,4 @@ The system depends on Adzuna's coverage, API availability, and rate limits. Sala
 
 The project has a pytest suite covering agent execution, tool failures, human-in-the-loop resume, pagination, deduplication, search planning, market analysis, batching, and report generation.
 
-Latest verified result: **30 tests passed**.
+Latest verified result: **32 tests passed, 1 non-fatal warning.**
