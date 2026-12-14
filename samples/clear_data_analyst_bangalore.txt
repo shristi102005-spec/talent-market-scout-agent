@@ -16,7 +16,7 @@ WSManStackVersion: 3.0
 PSRemotingProtocolVersion: 2.3
 SerializationVersion: 1.1.0.1
 **********************
-Transcript started, output file is sample_runs/clear_data_analyst_bangalore.txt
+Transcript started, output file is samples/clear_data_analyst_bangalore.txt
 PS C:\Users\Acer\talent-market-scout-agent> python main.py
 
 PS C:\Users\Acer\talent-market-scout-agent> .\venv\Scripts\Activate.ps1

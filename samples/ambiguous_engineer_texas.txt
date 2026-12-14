@@ -16,7 +16,7 @@ WSManStackVersion: 3.0
 PSRemotingProtocolVersion: 2.3
 SerializationVersion: 1.1.0.1
 **********************
-Transcript started, output file is sample_runs/ambiguous_engineer_texas.txt
+Transcript started, output file is samples/ambiguous_engineer_texas.txt
 PS C:\Users\Acer\talent-market-scout-agent>
 (venv) python main.py
 

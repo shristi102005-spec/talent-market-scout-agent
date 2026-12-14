@@ -91,7 +91,7 @@ def run_agent(role: str, location: str, thread_id: str) -> dict:
     import json
     from pathlib import Path
 
-    output_dir = Path("sample_runs")
+    output_dir = Path("samples")
     output_dir.mkdir(parents=True, exist_ok=True)
 
     (output_dir / f"{thread_id}.json").write_text(
@@ -109,8 +109,8 @@ def run_agent(role: str, location: str, thread_id: str) -> dict:
         encoding="utf-8"
     )
 
-    print(f"\nSaved JSON: sample_runs/{thread_id}.json")
-    print(f"Saved Markdown: sample_runs/{thread_id}.md")
+    print(f"\nSaved JSON: samples/{thread_id}.json")
+    print(f"Saved Markdown: samples/{thread_id}.md")
 
     return result
 

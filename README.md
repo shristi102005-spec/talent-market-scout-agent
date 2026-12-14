@@ -101,7 +101,7 @@ talent-market-scout-agent/
 |   |-- test_report_generator.py
 |   |-- test_search_planner.py
 |
-|-- sample_runs/
+|-- samples/
 |   |-- clear_data_analyst_bangalore.txt
 |   |-- ambiguous_engineer_texas.txt
 |
@@ -217,8 +217,8 @@ These are observed results from the sample executions, not permanent market stat
 
 Full terminal transcripts:
 
-- `sample_runs/clear_data_analyst_bangalore.txt`
-- `sample_runs/ambiguous_engineer_texas.txt`
+- `samples/clear_data_analyst_bangalore.txt`
+- `samples/ambiguous_engineer_texas.txt`
 
 ### Interpreting the Results
 

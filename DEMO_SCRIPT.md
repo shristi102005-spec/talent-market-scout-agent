@@ -24,7 +24,7 @@ In the recorded execution, it retrieved 10 postings from 639 matching jobs. All 
 
 The generated report includes skill demand, top employers, compensation analysis, posting recency, and hiring outlook.
 
-**Show:** `sample_runs/clear_data_analyst_bangalore.txt`
+**Show:** `samples/clear_data_analyst_bangalore.txt`
 
 ## 4. Human-in-the-Loop Demonstration (40 seconds)
 
@@ -36,7 +36,7 @@ I'll respond with Software Engineer. The graph resumes using LangGraph's `Comman
 
 In this recorded execution, the agent retrieved 10 postings from 9,343 matching jobs. The final report also preserves the clarification question and response.
 
-**Show:** `sample_runs/ambiguous_engineer_texas.txt`
+**Show:** `samples/ambiguous_engineer_texas.txt`
 
 ## 5. Reliability and Closing (25 seconds)
 
